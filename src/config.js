@@ -1,7 +1,7 @@
 const SUPABASE_URL = "https://qsxhpxjbmifqutekpydl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_k5pTnj93d8NaqjWcStUq8g_a_QDdG-L";
 
-const WHATSAPP_NUMBER = "5562999999999";
+const WHATSAPP_NUMBER = "556293319633";
 const INSTAGRAM_USER = "joanadecoracaoemcroche";
 
 window.supabase = supabase.createClient(
