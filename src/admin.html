@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin — Artes em Crochê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-page">
+
+  <div class="noise-overlay"></div>
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="login-box">
+    <div class="login-logo">🧶</div>
+    <h2>Painel Admin</h2>
+    <p class="login-subtitle">Entre para gerenciar seus produtos</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="password" placeholder="••••••••">
+    </div>
+    <button class="btn-primary" onclick="login()">Entrar</button>
+    <div id="loginError" class="error-msg" style="display:none;">Email ou senha incorretos.</div>
+  </div>
+
+  <!-- PAINEL -->
+  <div id="adminPanel" style="display:none;" class="admin-panel">
+
+    <div class="admin-header">
+      <div>
+        <span class="logo-icon">🧶</span>
+        <h2>Painel Admin</h2>
+      </div>
+      <div class="admin-header-actions">
+        <a href="index.html" class="btn-ghost">Ver loja</a>
+        <button class="btn-ghost" onclick="logout()">Sair</button>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO ADICIONAR / EDITAR -->
+    <div class="admin-card" id="formCard">
+      <h3 id="formTitle">Adicionar Produto</h3>
+
+      <input type="hidden" id="editId">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome do produto</label>
+          <input type="text" id="nome" placeholder="Ex: Bolsa de crochê colorida">
+        </div>
+        <div class="form-group">
+          <label>Preço (R$)</label>
+          <input type="number" id="preco" placeholder="0.00" step="0.01">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>URL da imagem</label>
+        <input type="text" id="imagem" placeholder="https://...">
+      </div>
+
+      <div class="form-group">
+        <label>Descrição (opcional)</label>
+        <textarea id="descricao" placeholder="Descreva o produto..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" onclick="saveProduct()">Salvar Produto</button>
+        <button class="btn-ghost" id="cancelEdit" onclick="cancelEdit()" style="display:none;">Cancelar edição</button>
+      </div>
+      <div id="formMsg" class="form-msg" style="display:none;"></div>
+    </div>
+
+    <!-- LISTA DE PRODUTOS -->
+    <div class="admin-card">
+      <h3>Produtos Cadastrados</h3>
+      <div id="adminLoading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Carregando...</p>
+      </div>
+      <div id="productList" class="product-list"></div>
+    </div>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

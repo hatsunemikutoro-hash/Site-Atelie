@@ -1,0 +1,602 @@
+/* ========================================
+   VARIÁVEIS & RESET
+======================================== */
+:root {
+  --cream:     #fdf6ee;
+  --warm:      #f5e6d0;
+  --purple:    #7b3fa0;
+  --purple-l:  #a05cc0;
+  --purple-d:  #5a2d78;
+  --green:     #25d366;
+  --green-d:   #1aaa50;
+  --pink:      #e8a0c0;
+  --text:      #2d1a40;
+  --text-muted:#6b4f7e;
+  --white:     #ffffff;
+  --shadow:    0 4px 20px rgba(123,63,160,0.12);
+  --shadow-lg: 0 8px 40px rgba(123,63,160,0.18);
+  --radius:    14px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Textura sutil */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+header {
+  background: linear-gradient(135deg, var(--purple-d), var(--purple), var(--purple-l));
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 10px; left: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+
+.header-inner {
+  padding: 2rem 2rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-icon { font-size: 2.5rem; }
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  font-weight: 300;
+  opacity: 0.85;
+  margin-top: 0.2rem;
+  font-style: italic;
+}
+
+.admin-link {
+  font-size: 1.4rem;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+  z-index: 2;
+}
+.admin-link:hover { color: var(--white); }
+
+.header-wave {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 1.5rem;
+}
+.header-wave svg { width: 100%; height: 100%; }
+
+/* ========================================
+   MAIN / SECTION TITLE
+======================================== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--purple);
+}
+
+.title-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, var(--pink), var(--purple));
+  border-radius: 10px;
+  margin: 0.6rem auto 0;
+}
+
+/* ========================================
+   LOADING / EMPTY
+======================================== */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--warm);
+  border-top-color: var(--purple);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* ========================================
+   CARDS DE PRODUTO
+======================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.8rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeUp 0.5s ease both;
+  position: relative;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-img-wrap {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--warm);
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.card:hover .card-img-wrap img { transform: scale(1.05); }
+
+.card-body {
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.card-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
+}
+
+.card-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 1rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.btn-wpp, .btn-ig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: filter 0.2s, transform 0.15s;
+}
+.btn-wpp:hover, .btn-ig:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
+
+.btn-wpp {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-ig {
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: var(--white);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   ADMIN — LOGIN
+======================================== */
+.admin-page {
+  background: linear-gradient(135deg, var(--purple-d), var(--purple));
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login-box {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: fadeUp 0.4s ease both;
+}
+
+.login-logo { font-size: 3rem; margin-bottom: 0.5rem; }
+
+.login-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  color: var(--purple-d);
+}
+
+.login-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.3rem 0 1.5rem;
+}
+
+/* ========================================
+   ADMIN — PAINEL
+======================================== */
+.admin-panel {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--white);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.admin-header div {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.admin-header .logo-icon { font-size: 1.8rem; }
+
+.admin-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--purple-d);
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.admin-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.admin-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--purple-d);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--warm);
+}
+
+/* ========================================
+   FORMULÁRIOS
+======================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--warm);
+  border-radius: var(--radius-sm);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #fdfbf8;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--purple-l);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 540px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.form-msg {
+  margin-top: 0.8rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.form-msg.success { background: #e8f8ee; color: #1a7a40; }
+.form-msg.error   { background: #fdecea; color: #c0392b; }
+
+.error-msg {
+  margin-top: 0.8rem;
+  color: #c0392b;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple), var(--purple-l));
+  color: var(--white);
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--purple);
+  border: 2px solid var(--purple);
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-ghost:hover {
+  background: var(--purple);
+  color: var(--white);
+}
+
+/* ========================================
+   LISTA DE PRODUTOS NO ADMIN
+======================================== */
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  background: #fdfbf8;
+  border: 2px solid var(--warm);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s;
+}
+.product-row:hover { border-color: var(--purple-l); }
+
+.product-row-img {
+  width: 64px; height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--warm);
+  flex-shrink: 0;
+}
+.product-row-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.product-row-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.product-row-info strong {
+  font-size: 0.95rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product-row-info span {
+  font-size: 0.88rem;
+  color: var(--purple);
+  font-weight: 700;
+}
+.product-row-info small {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-row-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.btn-edit, .btn-delete {
+  border: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: filter 0.2s;
+}
+.btn-edit   { background: var(--warm);  color: var(--purple-d); }
+.btn-delete { background: #fdecea; color: #c0392b; }
+.btn-edit:hover   { filter: brightness(0.92); }
+.btn-delete:hover { filter: brightness(0.92); }
+
+.empty-admin {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem;
+}
+
+/* ========================================
+   RESPONSIVO
+======================================== */
+@media (max-width: 500px) {
+  .product-row { flex-wrap: wrap; }
+  .product-row-actions { width: 100%; justify-content: flex-end; }
+  .admin-header { flex-direction: column; align-items: flex-start; }
+}
